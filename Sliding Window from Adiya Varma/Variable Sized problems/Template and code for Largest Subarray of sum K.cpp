@@ -1,9 +1,9 @@
-// Largest Subarray of sum K
+// Largest Subarray of Sum K
 class Solution {
 public:
 
-    // T.C: O(N), if each element is added and removed at most once
-    // S.C: O(1), excluding any additional data structure
+    // T.C: O(N), each element is added and removed at most once
+    // S.C: O(1), only variables are used
 
     int slidingWindow(vector<int>& arr, int k) {
 
@@ -13,7 +13,7 @@ public:
         int ans = 0;
 
         // Maintain the calculation for the current window
-        int calculation = 0;
+        long long calculation = 0;
 
         while (j < n) {
 
@@ -30,7 +30,6 @@ public:
             else if (calculation == k) {
 
                 // Step 3.1: Calculate the answer
-                // Update the answer using the current valid window
                 ans = max(ans, j - i + 1);
 
                 // Step 3.2: Move j forward to search for more candidates
@@ -50,7 +49,14 @@ public:
                     i++;
                 }
 
-                // Step 4.2: Move j forward to search for more candidates
+                // Step 4.2: Check if sum becomes equal to k after shrinking
+                if (calculation == k) {
+
+                    // Calculate the current window size
+                    ans = max(ans, j - i + 1);
+                }
+
+                // Step 4.3: Move j forward to search for more candidates
                 j++;
             }
         }
